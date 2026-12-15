@@ -150,7 +150,7 @@ class BuildPy(build_py_orig):
 
 setup(
     name="pytorch-tokenizers",
-    version="1.6.1",
+    version="1.7.0",
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/meta-pytorch/tokenizers",

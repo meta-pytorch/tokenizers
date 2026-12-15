@@ -47,7 +47,7 @@ jobs:
       build-matrix: ${{ needs.generate-matrix.outputs.matrix }}
       trigger-event: ${{ github.event_name }}
       package-name: pytorch_tokenizers
-      runner-type: macos-14-xlarge
+      runner-type: macos-15
       setup-miniconda: true
       delocate-wheel: false
       pre-script: .ci/scripts/wheel/pre_build_script.sh

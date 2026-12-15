@@ -29,7 +29,8 @@ jobs:
       test-infra-ref: release/2.15
       with-cuda: disabled
       with-rocm: disabled
-      runner-fleet: osdc
+      # Use the fleet that built the 1.6 release; OSDC release jobs remain queued.
+      runner-fleet: ec2
       python-versions: '["3.11", "3.12", "3.13", "3.14", "3.15"]'
 
   build:

@@ -25,6 +25,8 @@ if [[ $UNAME_S == "Linux" && $(uname -m) == "aarch64" ]]; then
 fi
 
 if [[ $UNAME_S == "Darwin" ]]; then
+  export MACOSX_DEPLOYMENT_TARGET=14.0
+  echo "MACOSX_DEPLOYMENT_TARGET=${MACOSX_DEPLOYMENT_TARGET}" >> "${GITHUB_ENV}"
   python - <<'PYTHON'
 import os
 import subprocess
