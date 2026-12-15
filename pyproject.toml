@@ -5,7 +5,7 @@ requires = [
   "setuptools>=63",  # For building the pip package contents.
   "wheel",  # For building the pip package archive.
   "pytest",  # For running tests.
-  "pybind11",  # For building the pybind11 C++ extension.
+  "pybind11>=3.1.0",  # For building the pybind11 C++ extension.
 ]
 build-backend = "setuptools.build_meta"
 
@@ -42,14 +42,15 @@ classifiers = [
     "Programming Language :: C++",
     "Programming Language :: Python :: 3",
     # Update this as we support more versions of python.
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 
 # Python dependencies required for use.
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies=[
   "tiktoken",
   "tokenizers",
@@ -58,10 +59,10 @@ dependencies=[
 
 [project.urls]
 # The keys are arbitrary but will be visible on PyPI.
-Homepage = "https://pytorch.org/executorch/"
-Repository = "https://github.com/pytorch/executorch"
-Issues = "https://github.com/pytorch/executorch/issues"
-Changelog = "https://github.com/pytorch/executorch/releases"
+Homepage = "https://github.com/meta-pytorch/tokenizers"
+Repository = "https://github.com/meta-pytorch/tokenizers"
+Issues = "https://github.com/meta-pytorch/tokenizers/issues"
+Changelog = "https://github.com/meta-pytorch/tokenizers/releases"
 
 
 [tool.setuptools.exclude-package-data]
