@@ -32,11 +32,22 @@ import os
 import subprocess
 import sys
 
+# Install build tools before setup.py clean and bdist_wheel so legacy
+# setup_requires does not unpack CMake twice into the same .eggs directory.
+subprocess.run(
+    [
+        sys.executable,
+        "-m",
+        "pip",
+        "install",
+        "setuptools>=63",
+        "pybind11>=3.1.0",
+        "cmake>=3.18",
+    ],
+    check=True,
+)
+
 if sys.version_info >= (3, 15):
-    subprocess.run(
-        [sys.executable, "-m", "pip", "install", "setuptools>=63", "pybind11>=3.1.0"],
-        check=True,
-    )
     # SentencePiece 0.2.2 hardcodes a macOS 10.9 compiler target.
     sentencepiece_env = os.environ.copy()
     sentencepiece_env["CXXFLAGS"] = (
