@@ -30,8 +30,7 @@ jobs:
       with-cuda: disabled
       with-rocm: disabled
       runner-fleet: osdc
-      # torch 2.15 has no Python 3.10 wheels.
-      python-versions: '["3.11", "3.12", "3.13"]'
+      python-versions: '["3.11", "3.12", "3.13", "3.14", "3.15"]'
 
   build:
     name: Build Linux AArch64 wheels
@@ -44,7 +43,8 @@ jobs:
       repository: meta-pytorch/tokenizers
       ref: ${{ github.event_name == 'release' && github.event.release.tag_name || github.sha }}
       test-infra-repository: pytorch/test-infra
-      test-infra-ref: release/2.15
+      # Use final Python 3.15, avoiding the broken RC marker download (#9265).
+      test-infra-ref: b46669025788e540ed4ecc7c56cc52db343e284f
       build-matrix: ${{ needs.generate-matrix.outputs.matrix }}
       trigger-event: ${{ github.event_name }}
       # Build against the PyTorch 2.15 release instead of nightly, which PRs into main get by default.
